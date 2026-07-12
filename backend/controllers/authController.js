@@ -30,7 +30,7 @@ const register = async (req, res) => {
             verificationToken
         });
 
-        const verificationLink = `http://localhost:5000/api/auth/verify/${verificationToken}`;
+        const verificationLink = `${process.env.BACKEND_URL}/api/auth/verify/${verificationToken}`;
 
         console.log("======================================");
         console.log("New User Registered");
