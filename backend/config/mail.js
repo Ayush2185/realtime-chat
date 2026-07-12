@@ -8,11 +8,22 @@ console.log(
 );
 
 const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false,
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
     },
+});
+
+transporter.verify((error, success) => {
+    if (error) {
+        console.log("❌ Mail Server Error");
+        console.log(error);
+    } else {
+        console.log("✅ Mail Server Ready");
+    }
 });
 
 module.exports = transporter;
